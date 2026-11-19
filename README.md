@@ -37,7 +37,6 @@ It is consumed as a Git submodule (`brand/`) across [`nikrun/cli`](https://githu
   - `nikrun-lockup-light.png` & `nikrun-lockup-dark-mono.png` — `2×` Retina lockups for surfaces restricting external SVGs (such as VS Code Marketplace).
   - `og-image-1200x630.png` — Website OpenGraph social preview card (`1200×630`).
   - `github-social-{nikrun,cli,sdk,vscode,web,brand,build-lib}.png` — GitHub repository Social Preview cards (`1280×640`).
-- **`github/profile-README.md`:** Ready-to-use GitHub organization profile README (`nikrun/.github` -> `profile/README.md`).
 
 ---
 
@@ -55,8 +54,6 @@ Regenerate all derived `.ico` and `.png` assets deterministically from the canon
 
 ```text
 brand/
-├── github/
-│   └── profile-README.md          # Organization profile README template (github.com/nikrun)
 ├── ico/
 │   └── nikrun.ico                 # Multi-frame 16/24/32/48/256 px Windows & favicon icon
 ├── png/                           # Generated icons, 2x lockups, OpenGraph & GitHub social cards
