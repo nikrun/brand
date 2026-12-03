@@ -1,7 +1,9 @@
 <#
 .SYNOPSIS
     Generates all derived raster (.png, .ico) and Win32 resource (.res) assets
-    from the canonical master SVGs in svg/.
+    and the nikrun-icons WOFF icon font from the canonical master SVGs in svg/.
+.NOTES
+    The icon font step runs scripts/generate-icon-font.js and needs Node.js on PATH.
 #>
 [CmdletBinding()]
 param()
@@ -352,4 +354,13 @@ foreach ($card in $ghCards) {
     $bmpCard.Save($cardPath, [System.Drawing.Imaging.ImageFormat]::Png)
     $bmpCard.Dispose()
     Write-Host "Generated $cardPath"
+}
+
+# 5. Single-glyph WOFF icon font (U+E001) for VS Code contributes.icons
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+    throw 'Node.js (node) is required on PATH to generate font/nikrun-icons.woff'
+}
+& node (Join-Path $PSScriptRoot 'generate-icon-font.js')
+if ($LASTEXITCODE -ne 0) {
+    throw "generate-icon-font.js failed with exit code $LASTEXITCODE"
 }
